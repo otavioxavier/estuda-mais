@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --main: #007BFF;
+  --paper: #f3efe6;
+  --ink: #1a1814;
+  --burnt: #9b3d2d;
+  --secondary-white: #efeae0;
+}
+
+@layer base {
+  :root {
+    --background: 40 35% 93%;
+    --foreground: 40 12% 9%;
+    --card: 42 33% 96%;
+    --card-foreground: 40 12% 9%;
+    --popover: 42 33% 96%;
+    --popover-foreground: 40 12% 9%;
+    --primary: 40 12% 9%;
+    --primary-foreground: 40 35% 93%;
+    --secondary: 40 18% 88%;
+    --secondary-foreground: 40 12% 9%;
+    --muted: 40 16% 88%;
+    --muted-foreground: 35 8% 38%;
+    --accent: 40 18% 88%;
+    --accent-foreground: 40 12% 9%;
+    --destructive: 10 55% 39%;
+    --destructive-foreground: 40 35% 96%;
+    --border: 38 16% 80%;
+    --input: 38 16% 80%;
+    --ring: 211 100% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans), sans-serif;
+    background-image:
+      radial-gradient(1200px 600px at 12% -10%, rgba(0, 123, 255, 0.06), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgba(26, 24, 20, 0.04), transparent 50%);
+  }
+}
+
+@layer utilities {
+  .font-reading {
+    font-family: var(--font-reading), serif;
+  }
+  .font-brand {
+    font-family: var(--font-brand), sans-serif;
+  }
+  .measure {
+    max-width: 68ch;
+  }
+}

@@ -1,0 +1,50 @@
+name: Deploy VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publicar na VPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VPS_HOST: 143.95.220.102
+      VPS_PORT: "22022"
+      VPS_USER: root
+      APP_DIR: /opt/estuda-mais
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.VPS_SSH_KEY }}
+
+      - name: Confiar no host da VPS
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -p "$VPS_PORT" -T 15 "$VPS_HOST" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Enviar código e publicar
+        run: |
+          rsync -az --delete \
+            --exclude node_modules \
+            --exclude .next \
+            --exclude .git \
+            --exclude .env \
+            --exclude .env.* \
+            --exclude yarn.lock \
+            -e "ssh -p $VPS_PORT -o BatchMode=yes" \
+            ./ "$VPS_USER@$VPS_HOST:$APP_DIR/"
+          ssh -p "$VPS_PORT" -o BatchMode=yes \
+            "$VPS_USER@$VPS_HOST" \
+            "bash $APP_DIR/scripts/deploy-vps.sh"
